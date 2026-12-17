@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENVM7015 Exam Prep | HKU MSc Environmental Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-code">ENVM7015</span>
+        <h1 class="brand-title">Exam Prep Studio</h1>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Study workspace mode">
+        <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="practice">
+          Practice
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="exam">
+          Mock Exam
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="lectures">
+          Lecture Notes
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="analytics">
+          Analytics
+        </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="reference">
+          Quick Reference
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <div class="stat-readout" id="header-stat" aria-live="polite">
+          0 / 50 answered
+        </div>
+        <button type="button" class="text-action" id="reset-btn" title="Clear saved progress">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <!-- PRACTICE & MOCK EXAM VIEW -->
+    <section class="study-layout" id="quiz-view" aria-label="Question workspace">
+      <div class="study-main">
+        <!-- Toolbar: Practice filters -->
+        <div class="toolbar" id="practice-toolbar">
+          <div class="toolbar-group">
+            <label class="field">
+              <span class="field-label">Topic</span>
+              <select id="topic-select" class="select-input"></select>
+            </label>
+            <label class="field">
+              <span class="field-label">Tier</span>
+              <select id="tier-select" class="select-input">
+                <option value="all">All tiers</option>
+                <option value="recall">Recall</option>
+                <option value="apply">Apply</option>
+                <option value="exam">Exam-hard</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Format</span>
+              <select id="format-select" class="select-input">
+                <option value="all">All formats</option>
+                <option value="tf">Section A (T/F)</option>
+                <option value="mc">Section B (MC)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Status</span>
+              <select id="status-select" class="select-input">
+                <option value="all">All</option>
+                <option value="unanswered">Unanswered</option>
+                <option value="missed">Missed</option>
+                <option value="flagged">Flagged</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="toolbar-group">
+            <button type="button" class="secondary-btn" id="shuffle-btn">
+              Shuffle order
+            </button>
+            <button type="button" class="secondary-btn mobile-nav-toggle" id="mobile-grid-btn" aria-expanded="false">
+              Question map
+            </button>
+          </div>
+        </div>
+
+        <!-- Toolbar: Mock Exam -->
+        <div class="exam-bar is-hidden" id="exam-toolbar">
+          <div class="exam-bar-left">
+            <span class="exam-timer" id="exam-timer">02:00:00</span>
+            <span class="exam-progress-text" id="exam-progress-text">0 of 50 answered</span>
+          </div>
+          <div class="exam-bar-right">
+            <button type="button" class="secondary-btn mobile-nav-toggle" id="mobile-grid-btn-exam" aria-expanded="false">
+              Question map
+            </button>
+            <button type="button" class="primary-btn" id="submit-exam-btn">
+              Submit exam
+            </button>
+            <button type="button" class="secondary-btn is-hidden" id="restart-exam-btn">
+              New mock exam
+            </button>
+          </div>
+        </div>
+
+        <!-- Exam Score Summary Banner -->
+        <div class="exam-summary is-hidden" id="exam-summary" aria-live="polite"></div>
+
+        <!-- Empty filter state -->
+        <div class="empty-state is-hidden" id="empty-state">
+          <p class="empty-title">No questions match this filter.</p>
+          <p class="empty-desc">Try resetting the topic, tier, format, or status filter.</p>
+          <button type="button" class="secondary-btn" id="clear-filters-btn">Show all questions</button>
+        </div>
+
+        <!-- Question Card -->
+        <article class="question-card" id="question-card">
+          <div class="question-meta">
+            <div class="question-meta-left">
+              <span class="q-number" id="q-number">Question 1 of 50</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="q-topic" id="q-topic">Citation &amp; Plagiarism</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="q-tier" id="q-tier">Apply</span>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span class="q-ref" id="q-ref">L1, Slides 74-78</span>
+            </div>
+            <button type="button" class="flag-btn" id="flag-btn" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 21V4h13l-2.5 5L17 14H4"/>
+              </svg>
+              <span id="flag-label">Flag</span>
+            </button>
+          </div>
+
+          <h2 class="question-stem" id="question-stem"></h2>
+
+          <div class="data-table-wrap is-hidden" id="data-table-wrap"></div>
+
+          <div class="options-list" id="options-list" role="radiogroup" aria-labelledby="question-stem"></div>
+
+          <div class="explanation-box is-hidden" id="explanation-box" aria-live="polite">
+            <div class="explanation-head">
+              <span class="explanation-verdict" id="explanation-verdict"></span>
+              <span class="explanation-ref" id="explanation-ref"></span>
+            </div>
+            <p class="explanation-text" id="explanation-text"></p>
+          </div>
+
+          <footer class="question-footer">
+            <button type="button" class="secondary-btn" id="prev-btn">
+              Previous
+            </button>
+            <span class="shortcut-hint" id="shortcut-hint" aria-hidden="true">Keys: A-D (or T/F) to answer, Left/Right to navigate, F to flag</span>
+            <button type="button" class="primary-btn" id="next-btn">
+              Next question
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Sidebar: OMR Navigator + Topic Mastery -->
+      <aside class="study-sidebar" id="study-sidebar" aria-label="Question navigator and progress">
+        <div class="sidebar-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">OMR Answer Grid</h3>
+            <span class="panel-sub" id="grid-count">50 items</span>
+          </div>
+          <div class="omr-grid" id="omr-grid"></div>
+          <div class="omr-legend">
+            <span class="legend-item"><i class="swatch swatch-current"></i>Current</span>
+            <span class="legend-item"><i class="swatch swatch-correct"></i>Correct</span>
+            <span class="legend-item"><i class="swatch swatch-wrong"></i>Missed</span>
+            <span class="legend-item"><i class="swatch swatch-flagged"></i>Flagged</span>
+          </div>
+        </div>
+
+        <div class="sidebar-panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Topic Mastery</h3>
+            <span class="panel-sub" id="overall-accuracy">0%</span>
+          </div>
+          <div class="mastery-list" id="mastery-list"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- LECTURE NOTES VIEW -->
+    <section class="lectures-view is-hidden" id="lectures-view" aria-label="Exam-relevant lecture summaries">
+      <aside class="lecture-nav-panel" aria-label="Lecture list">
+        <div class="panel-header">
+          <h2 class="panel-title">Exam-Scope Lectures</h2>
+          <span class="panel-sub">8 lectures</span>
+        </div>
+        <div class="lecture-list" id="lecture-list"></div>
+        <p class="lecture-scope-note">
+          L10 (Assignment I citation feedback) and L11 (qualitative methods) sit outside this primary quantitative exam scope.
+        </p>
+      </aside>
+
+      <article class="lecture-detail" id="lecture-detail"></article>
+    </section>
+
+    <!-- DISTRACTOR ANALYTICS VIEW -->
+    <section class="analytics-view is-hidden" id="analytics-view" aria-label="Per-option distractor analytics">
+      <div class="analytics-header">
+        <div>
+          <h2 class="ref-heading">Distractor &amp; Option Pick Analytics</h2>
+          <p class="analytics-sub">
+            Tracks every option picked in Practice and Mock Exam modes (mapped back to canonical option indices, independent of display shuffling). Any distractor chosen in fewer than 5% of wrong attempts is flagged as a dead distractor.
+          </p>
+        </div>
+        <div class="analytics-actions">
+          <button type="button" class="secondary-btn" id="export-stats-btn">Export JSON</button>
+          <button type="button" class="secondary-btn" id="clear-stats-btn">Clear pick stats</button>
+        </div>
+      </div>
+
+      <div class="table-scroll analytics-table-wrap">
+        <table class="ref-table analytics-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Topic</th>
+              <th>Tier</th>
+              <th>Type</th>
+              <th>Attempts</th>
+              <th>Accuracy</th>
+              <th>Canonical Option Picks (Key highlighted)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="analytics-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QUICK REFERENCE / A4 CHEAT SHEET VIEW -->
+    <section class="reference-view is-hidden" id="reference-view" aria-label="Exam scope and quick reference">
+      <div class="ref-grid">
+        <article class="ref-card">
+          <h2 class="ref-heading">Exam Logistics &amp; Format</h2>
+          <dl class="logistics-list" id="exam-logistics"></dl>
+          <p class="ref-note">
+            Real exam format: Section A has 16 True/False questions and Section B has 34 Multiple Choice questions (50 total, 1 mark each). Options in MC items are shuffled per question on display.
+          </p>
+        </article>
+
+        <article class="ref-card">
+          <h2 class="ref-heading">Statistical Test Decision Tree</h2>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>Goal</th>
+                  <th>Data &amp; Design</th>
+                  <th>Parametric</th>
+                  <th>If Assumptions Fail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Compare 1 mean vs reference</td>
+                  <td>Interval/Ratio, 1 sample</td>
+                  <td>One-sample t-test (df = n - 1)</td>
+                  <td>GzLM (intercept-only)</td>
+                </tr>
+                <tr>
+                  <td>Compare 2 paired means</td>
+                  <td>Same subjects before/after</td>
+                  <td>Paired-sample t-test (df = pairs - 1)</td>
+                  <td>Calculate diff, then GzLM / NP</td>
+                </tr>
+                <tr>
+                  <td>Compare 2 independent means</td>
+                  <td>2 separate groups</td>
+                  <td>Independent t-test (df = n1 + n2 - 2)</td>
+                  <td>Welch's t-test (unequal var), Mann-Whitney U, or GzLM</td>
+                </tr>
+                <tr>
+                  <td>Compare &gt;2 independent means</td>
+                  <td>k groups, 1 factor</td>
+                  <td>One-way ANOVA + Tukey HSD</td>
+                  <td>Kruskal-Wallis H or GzLM (comparing groups)</td>
+                </tr>
+                <tr>
+                  <td>Association (no prediction)</td>
+                  <td>Nominal / Ordinal</td>
+                  <td>Chi-squared test (df = (r-1)(c-1))</td>
+                  <td>Check expected freq &gt;= 5</td>
+                </tr>
+                <tr>
+                  <td>Association (no prediction)</td>
+                  <td>Interval / Ratio</td>
+                  <td>Pearson's correlation (r)</td>
+                  <td>Spearman's rank correlation (rs)</td>
+                </tr>
+                <tr>
+                  <td>Predict Y from X</td>
+                  <td>Continuous normal Y</td>
+                  <td>Linear regression (Y = a + bX)</td>
+                  <td>GzLM (regression) or Ordinal regression</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="ref-card">
+          <h2 class="ref-heading">GzLM Distributions &amp; Link Functions</h2>
+          <div class="table-scroll">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>Response Variable (Y)</th>
+                  <th>Range</th>
+                  <th>Distribution</th>
+                  <th>Link Function</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Counts (e.g. species, appliances)</td>
+                  <td>Non-negative integers</td>
+                  <td>Poisson</td>
+                  <td>Log</td>
+                </tr>
+                <tr>
+                  <td>Proportions / Percentages</td>
+                  <td>Between 0 and 1</td>
+                  <td>Beta</td>
+                  <td>Logit</td>
+                </tr>
+                <tr>
+                  <td>Yes / No (binary survival/opinion)</td>
+                  <td>0 or 1</td>
+                  <td>Binomial</td>
+                  <td>Logit</td>
+                </tr>
+                <tr>
+                  <td>Multiple categories / Likert 1-5</td>
+                  <td>Discrete categories</td>
+                  <td>Multinomial / Ordinal</td>
+                  <td>Logit</td>
+                </tr>
+                <tr>
+                  <td>Positive continuous measurements</td>
+                  <td>Positive real (&gt; 0)</td>
+                  <td>Gamma</td>
+                  <td>Negative inverse</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="ref-card">
+          <h2 class="ref-heading">Key Assumptions &amp; Core Formulas</h2>
+          <ul class="formula-list">
+            <li><strong>Normality (K-S / S-W):</strong> H0 = data are normal. P &gt; 0.05 means normal. In regression, test residuals (observed minus predicted).</li>
+            <li><strong>Homogeneity of Variance (Levene's):</strong> H0 = equal variances. P &gt; 0.05 means equal variances; P &lt;= 0.05 means use Welch's row.</li>
+            <li><strong>Ordinal Regression (Parallel Lines):</strong> H0 = equal slopes across categories. P &gt; 0.05 satisfies the assumption.</li>
+            <li><strong>Percentile Position:</strong> Position = k(N - 1)/100 + 1 (use linear interpolation when non-integer).</li>
+            <li><strong>Sample Variance &amp; SD:</strong> s^2 = sum((xi - mean)^2) / (n - 1); SE = SD / sqrt(n).</li>
+            <li><strong>Histogram Rules:</strong> # of classes = sqrt(N); Class width = (Max - Min) / # of classes.</li>
+            <li><strong>Type I Error Inflation:</strong> For m independent tests, overall alpha = 1 - (1 - 0.05)^m.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
