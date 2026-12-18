@@ -144,6 +144,30 @@ def lint_items(items, label="batch"):
     n_mc = max(1, len(mc_items))
     longest_pct = (len(longest_key_ids) / n_mc) * 100
     abs_pct = (len(absolutist_fail) / n_mc) * 100
+    neg_stems = [q["id"] for q in mc_items if re.search(r"\b(NOT|INCORRECT|EXCEPT|LEAST)\b", q["question"])]
+
+    # Case-study structural checks if caseId is present
+    case_items = [q for q in items if q.get("caseId")]
+    case_errors = []
+    if case_items:
+        by_case = {}
+        for q in case_items:
+            by_case.setdefault(q["caseId"], []).append(q)
+        for cid, group in sorted(by_case.items()):
+            if len(group) != 5:
+                case_errors.append(f"{cid}: count={len(group)} (need 5)")
+            if len({g.get("caseStem") for g in group}) != 1:
+                case_errors.append(f"{cid}: mismatched caseStem")
+            if len({g.get("caseTitle") for g in group}) != 1:
+                case_errors.append(f"{cid}: mismatched caseTitle")
+            n_tables = sum(1 for g in group if g.get("table"))
+            if n_tables < 2:
+                case_errors.append(f"{cid}: tables={n_tables} (need >= 2)")
+            n_topics = len({g.get("topic") for g in group})
+            if n_topics < 3:
+                case_errors.append(f"{cid}: topics={n_topics} (need >= 3)")
+            if any(g.get("difficulty") == "recall" for g in group):
+                case_errors.append(f"{cid}: has recall tier item")
 
     print(f"=== LINT REPORT: {label} ===")
     print(f"Total items: {len(items)} (MC: {len(mc_items)}, T/F: {len(tf_items)})")
@@ -155,6 +179,9 @@ def lint_items(items, label="batch"):
     print(f"Absolutist distractors: {len(absolutist_fail)}/{len(mc_items)} ({abs_pct:.1f}%) [target <= 8%] -> {absolutist_fail}")
     print(f"Stem-word key-only echo: {len(echo_fail)} [target 0] -> {echo_fail}")
     print(f"Numeric spread > 3x: {len(numeric_spread_fail)} -> {numeric_spread_fail}")
+    print(f"Negative stems: {len(neg_stems)}/{len(mc_items)} ({len(neg_stems)/n_mc*100:.1f}%) [target <= 10%] -> {neg_stems}")
+    if case_items:
+        print(f"Case studies: {len({q['caseId'] for q in case_items})} cases ({len(case_items)} items), errors: {case_errors}")
     print(f"Missing metadata: {missing_meta}")
 
     passed = (
@@ -164,6 +191,7 @@ def lint_items(items, label="batch"):
         and len(echo_fail) == 0
         and len(numeric_spread_fail) == 0
         and len(missing_meta) == 0
+        and len(case_errors) == 0
     )
     print(f"OVERALL: {'PASS' if passed else 'NEEDS FIXES'}")
     return passed

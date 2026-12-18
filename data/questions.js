@@ -4,6 +4,10 @@ import { CONCEPTS_QUESTIONS } from './batches/concepts.js';
 import { DESCRIPTIVE_QUESTIONS } from './batches/descriptive.js';
 import { INFERENTIAL_PART1_QUESTIONS } from './batches/inferential_part1.js';
 import { INFERENTIAL_PART2_QUESTIONS } from './batches/inferential_part2.js';
+import { CASES_PART1_QUESTIONS } from './batches/cases_part1.js';
+import { CASES_PART2_QUESTIONS } from './batches/cases_part2.js';
+import { CASES_PART3_QUESTIONS } from './batches/cases_part3.js';
+import { CASES_PART4_QUESTIONS } from './batches/cases_part4.js';
 
 export const EXAM_META = {
   courseCode: 'ENVM7015',
@@ -35,5 +39,9 @@ export const QUESTIONS = [
   ...CONCEPTS_QUESTIONS,
   ...DESCRIPTIVE_QUESTIONS,
   ...INFERENTIAL_PART1_QUESTIONS,
-  ...INFERENTIAL_PART2_QUESTIONS
+  ...INFERENTIAL_PART2_QUESTIONS,
+  ...CASES_PART1_QUESTIONS,
+  ...CASES_PART2_QUESTIONS,
+  ...CASES_PART3_QUESTIONS,
+  ...CASES_PART4_QUESTIONS
 ];

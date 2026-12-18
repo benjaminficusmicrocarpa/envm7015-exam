@@ -70,6 +70,8 @@
               <span class="field-label">Format</span>
               <select id="format-select" class="select-input">
                 <option value="all">All formats</option>
+                <option value="case">Case Studies</option>
+                <option value="standalone">Standalone (1-100)</option>
                 <option value="tf">Section A (T/F)</option>
                 <option value="mc">Section B (MC)</option>
               </select>
@@ -142,6 +144,14 @@
               </svg>
               <span id="flag-label">Flag</span>
             </button>
+          </div>
+
+          <div class="case-panel is-hidden" id="case-panel">
+            <div class="case-panel-head">
+              <span class="case-panel-code" id="case-panel-code"></span>
+              <h3 class="case-panel-title" id="case-panel-title"></h3>
+            </div>
+            <p class="case-panel-stem" id="case-panel-stem"></p>
           </div>
 
           <h2 class="question-stem" id="question-stem"></h2>

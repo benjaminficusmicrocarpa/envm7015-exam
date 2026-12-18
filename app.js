@@ -97,9 +97,19 @@ function defaultState() {
 }
 
 function buildMockExamIds() {
-  // Real paper shape: 16 T/F (Section A) + 34 MC (Section B) = 50 total
+  // Real paper shape: 16 T/F (Section A) + 34 MC (Section B) = 50 total.
+  // Any case studies included are kept as contiguous 5-question blocks.
   const tfQs = QUESTIONS.filter((q) => getQuestionType(q) === 'tf');
-  const mcQs = QUESTIONS.filter((q) => getQuestionType(q) === 'mc');
+  const standaloneMc = QUESTIONS.filter((q) => getQuestionType(q) === 'mc' && !q.caseId);
+  const caseGroupsMap = new Map();
+  for (const q of QUESTIONS) {
+    if (q.caseId) {
+      if (!caseGroupsMap.has(q.caseId)) caseGroupsMap.set(q.caseId, []);
+      caseGroupsMap.get(q.caseId).push(q);
+    }
+  }
+  const caseGroups = Array.from(caseGroupsMap.values());
+
   const shuffleCopy = (arr) => {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i -= 1) {
@@ -108,10 +118,17 @@ function buildMockExamIds() {
     }
     return copy;
   };
+
   const chosenTf = shuffleCopy(tfQs).slice(0, 16);
-  const mcNeeded = Math.min(mcQs.length, 50 - chosenTf.length);
-  const chosenMc = shuffleCopy(mcQs).slice(0, mcNeeded);
-  return [...chosenTf, ...chosenMc].map((q) => q.id);
+  const mcTarget = 50 - chosenTf.length;
+
+  // Pick up to 3 complete 5-question cases (15 MC) + fill remainder from standalone MC
+  const chosenCases = shuffleCopy(caseGroups).slice(0, Math.min(3, caseGroups.length));
+  const caseMc = chosenCases.flat();
+  const remainingMc = Math.max(0, mcTarget - caseMc.length);
+  const chosenStandalone = shuffleCopy(standaloneMc).slice(0, remainingMc);
+
+  return [...chosenTf, ...chosenStandalone, ...caseMc].map((q) => q.id);
 }
 
 let state = loadState();
@@ -215,6 +232,10 @@ const els = {
   qRef: document.getElementById('q-ref'),
   flagBtn: document.getElementById('flag-btn'),
   flagLabel: document.getElementById('flag-label'),
+  casePanel: document.getElementById('case-panel'),
+  casePanelCode: document.getElementById('case-panel-code'),
+  casePanelTitle: document.getElementById('case-panel-title'),
+  casePanelStem: document.getElementById('case-panel-stem'),
   questionStem: document.getElementById('question-stem'),
   dataTableWrap: document.getElementById('data-table-wrap'),
   optionsList: document.getElementById('options-list'),
@@ -263,7 +284,9 @@ function getVisibleQuestions() {
   return ordered.filter((q) => {
     if (state.topicFilter !== 'all' && q.topic !== state.topicFilter) return false;
     if (state.tierFilter !== 'all' && normalizeTier(q.difficulty) !== state.tierFilter) return false;
-    if (state.formatFilter !== 'all' && getQuestionType(q) !== state.formatFilter) return false;
+    if (state.formatFilter === 'case' && !q.caseId) return false;
+    if (state.formatFilter === 'standalone' && q.caseId) return false;
+    if ((state.formatFilter === 'tf' || state.formatFilter === 'mc') && getQuestionType(q) !== state.formatFilter) return false;
 
     const ans = state.practiceAnswers[q.id];
     if (state.statusFilter === 'unanswered' && ans !== undefined) return false;
@@ -452,6 +475,19 @@ function renderQuestion(visibleQuestions) {
   els.flagBtn.classList.toggle('is-flagged', isFlagged);
   els.flagBtn.setAttribute('aria-pressed', String(isFlagged));
   els.flagLabel.textContent = isFlagged ? 'Flagged' : 'Flag';
+
+  // Render optional Case Study scenario panel
+  if (q.caseStem) {
+    const siblings = QUESTIONS.filter((item) => item.caseId === q.caseId);
+    const posInCase = siblings.findIndex((item) => item.id === q.id) + 1;
+    const caseNum = String(q.caseId || '').replace(/^case0?/i, '');
+    els.casePanel.classList.remove('is-hidden');
+    els.casePanelCode.textContent = `Case ${caseNum} · Part ${posInCase} of ${siblings.length}`;
+    els.casePanelTitle.textContent = q.caseTitle || '';
+    els.casePanelStem.textContent = q.caseStem;
+  } else {
+    els.casePanel.classList.add('is-hidden');
+  }
 
   els.questionStem.textContent = q.question;
 
@@ -893,11 +929,26 @@ els.statusSelect.addEventListener('change', (e) => {
 });
 
 els.shuffleBtn.addEventListener('click', () => {
-  const arr = [...state.order];
-  for (let i = arr.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+  // Shuffle while keeping every 5-question case block contiguous
+  const blocks = [];
+  const seenCases = new Set();
+  for (const id of state.order) {
+    const q = questionById.get(id);
+    if (!q) continue;
+    if (q.caseId) {
+      if (seenCases.has(q.caseId)) continue;
+      seenCases.add(q.caseId);
+      const caseIds = QUESTIONS.filter((item) => item.caseId === q.caseId).map((item) => item.id);
+      blocks.push(caseIds);
+    } else {
+      blocks.push([id]);
+    }
   }
+  for (let i = blocks.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+  }
+  const arr = blocks.flat();
   state.order = arr;
   state.currentQuestionId = arr[0];
   state.sessionSeed = String(Date.now());
