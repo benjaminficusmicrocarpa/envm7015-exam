@@ -851,6 +851,321 @@ body {
 }
 
 /* =========================================================
+   Flashcards & Exam Traps View
+   ========================================================= */
+.flashcards-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search-input {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ink-primary);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  width: 210px;
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.view-segment {
+  display: inline-flex;
+  background-color: var(--bg-subtle);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+}
+
+.segment-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.segment-btn:hover {
+  color: var(--ink-primary);
+}
+
+.segment-btn.is-active {
+  background-color: var(--bg-surface);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(24, 35, 30, 0.08);
+}
+
+.fc-progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 2px 4px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-progress-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fc-showing-count {
+  color: var(--ink-secondary);
+}
+
+.fc-stage-card {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fc-stage-card.is-trap-card {
+  border-left-color: var(--wrong-ink);
+}
+
+.fc-cat-label {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.fc-cat-label.is-trap {
+  color: var(--wrong-ink);
+}
+
+.fc-status-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.fc-status-text.is-known {
+  color: var(--correct-ink);
+}
+
+.fc-status-text.is-review {
+  color: var(--flag-ink);
+}
+
+.fc-flip-zone {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 0;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.fc-flip-zone:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.fc-prompt {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--ink-primary);
+  max-width: 65ch;
+}
+
+.fc-trap-prefix {
+  color: var(--wrong-ink);
+  font-weight: 600;
+}
+
+.fc-reveal-cue {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.fc-answer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.fc-back-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 1.58;
+  color: var(--ink-primary);
+  max-width: 65ch;
+}
+
+.fc-back-line {
+  margin: 0;
+}
+
+.fc-caveat-bar {
+  padding: 12px 16px;
+  background-color: var(--flag-bg);
+  border-left: 3px solid var(--flag-border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 15px;
+  line-height: 1.52;
+  color: var(--ink-primary);
+  max-width: 65ch;
+}
+
+.fc-caveat-lead {
+  color: var(--flag-ink);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.fc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.fc-rate-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fc-rate-btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.fc-rate-review {
+  background-color: var(--flag-bg);
+  border: 1px solid var(--flag-border);
+  color: var(--flag-ink);
+}
+
+.fc-rate-review:hover {
+  background-color: #fbeec9;
+}
+
+.fc-rate-review.is-selected {
+  background-color: var(--flag-ink);
+  border-color: var(--flag-ink);
+  color: #ffffff;
+}
+
+.fc-rate-known {
+  background-color: var(--correct-bg);
+  border: 1px solid var(--correct-border);
+  color: var(--correct-ink);
+}
+
+.fc-rate-known:hover {
+  background-color: #d7f3e2;
+}
+
+.fc-rate-known.is-selected {
+  background-color: var(--correct-ink);
+  border-color: var(--correct-ink);
+  color: #ffffff;
+}
+
+.fc-shortcut-row {
+  text-align: center;
+}
+
+/* Browse All Flashcards Grid */
+.fc-browse-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.fc-browse-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fc-browse-card.is-trap-card {
+  border-left-color: var(--wrong-ink);
+}
+
+.fc-browse-prompt {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.44;
+  color: var(--ink-primary);
+}
+
+.fc-browse-back {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.54;
+  color: var(--ink-primary);
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.fc-browse-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* =========================================================
    Lecture Notes View
    ========================================================= */
 .lectures-view {
@@ -1238,13 +1553,30 @@ body {
   .mode-tabs {
     order: 3;
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
   }
 
   .mode-tab {
-    flex: 1;
+    flex: 1 1 auto;
     text-align: center;
     padding: 7px 8px;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .fc-search-field {
+    width: 100%;
+  }
+
+  .fc-stage-card {
+    padding: 20px 18px;
+  }
+
+  .fc-browse-grid {
+    grid-template-columns: 1fr;
   }
 
   .workspace {

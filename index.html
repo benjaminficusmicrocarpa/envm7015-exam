@@ -24,6 +24,9 @@
         <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="exam">
           Mock Exam
         </button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="flashcards">
+          Flashcards
+        </button>
         <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="lectures">
           Lecture Notes
         </button>
@@ -204,6 +207,140 @@
           <div class="mastery-list" id="mastery-list"></div>
         </div>
       </aside>
+    </section>
+
+    <!-- FLASHCARDS & EXAM TRAPS VIEW -->
+    <section class="flashcards-view is-hidden" id="flashcards-view" aria-label="Exam flashcards and face-plant traps">
+      <div class="toolbar" id="fc-toolbar">
+        <div class="toolbar-group">
+          <label class="field">
+            <span class="field-label">Topic</span>
+            <select id="fc-topic-select" class="select-input"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">Focus</span>
+            <select id="fc-category-select" class="select-input"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">Status</span>
+            <select id="fc-status-select" class="select-input">
+              <option value="all">All cards</option>
+              <option value="queue">Study queue (unseen + review)</option>
+              <option value="review">Need review</option>
+              <option value="known">Got it</option>
+            </select>
+          </label>
+          <label class="field fc-search-field">
+            <span class="field-label">Find</span>
+            <input
+              type="search"
+              id="fc-search-input"
+              class="search-input"
+              placeholder="Levene, Gamma, df, offset..."
+            >
+          </label>
+        </div>
+
+        <div class="toolbar-group">
+          <div class="view-segment" role="tablist" aria-label="Flashcard layout">
+            <button type="button" class="segment-btn is-active" role="tab" aria-selected="true" data-fc-view="deck">
+              Deck flip
+            </button>
+            <button type="button" class="segment-btn" role="tab" aria-selected="false" data-fc-view="grid">
+              Browse all
+            </button>
+          </div>
+          <button type="button" class="secondary-btn" id="fc-shuffle-btn">
+            Shuffle deck
+          </button>
+        </div>
+      </div>
+
+      <div class="fc-progress-bar">
+        <div class="fc-progress-stats" id="fc-progress-stats" aria-live="polite">
+          Got it: 0 · Need review: 0 · Unseen: 130
+        </div>
+        <div class="fc-progress-actions">
+          <span class="fc-showing-count" id="fc-showing-count">Showing 130 cards</span>
+          <button type="button" class="text-action" id="fc-reset-btn" title="Clear flashcard Got it / Need review marks">
+            Reset card marks
+          </button>
+        </div>
+      </div>
+
+      <div class="empty-state is-hidden" id="fc-empty-state">
+        <p class="empty-title">No flashcards match this filter.</p>
+        <p class="empty-desc">Try clearing the search term or switching topic, focus, or status.</p>
+        <button type="button" class="secondary-btn" id="fc-clear-filters-btn">Show all flashcards</button>
+      </div>
+
+      <!-- Deck Flip Stage -->
+      <article class="fc-stage-card" id="fc-deck-stage">
+        <div class="question-meta">
+          <div class="question-meta-left">
+            <span class="q-number" id="fc-position">Card 1 of 130</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span class="q-topic" id="fc-topic">Citation &amp; Plagiarism</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span class="fc-cat-label" id="fc-category">Face-plant traps</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span class="q-ref" id="fc-ref">L1, Slides 74-78</span>
+          </div>
+          <span class="fc-status-text" id="fc-status-text">Unseen</span>
+        </div>
+
+        <div
+          class="fc-flip-zone"
+          id="fc-flip-zone"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          aria-controls="fc-answer-panel"
+        >
+          <h2 class="fc-prompt" id="fc-prompt"></h2>
+
+          <p class="fc-reveal-cue" id="fc-reveal-cue">
+            Click card or press Space to reveal answer and exam caveat
+          </p>
+
+          <div class="fc-answer-panel is-hidden" id="fc-answer-panel">
+            <div class="fc-back-body" id="fc-back-body"></div>
+            <div class="fc-caveat-bar">
+              <strong class="fc-caveat-lead">Watch-out caveat:</strong>
+              <span id="fc-caveat-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="fc-footer">
+          <button type="button" class="secondary-btn" id="fc-prev-btn">
+            Previous
+          </button>
+
+          <div class="fc-rate-group">
+            <button type="button" class="secondary-btn" id="fc-flip-btn">
+              Show answer
+            </button>
+            <button type="button" class="fc-rate-btn fc-rate-review" id="fc-review-btn">
+              Need review (1)
+            </button>
+            <button type="button" class="fc-rate-btn fc-rate-known" id="fc-known-btn">
+              Got it (2)
+            </button>
+          </div>
+
+          <button type="button" class="secondary-btn" id="fc-next-btn">
+            Next
+          </button>
+        </footer>
+
+        <div class="fc-shortcut-row" aria-hidden="true">
+          <span class="shortcut-hint">Keys: Space to flip, 1 for Need review, 2 for Got it, Left/Right to navigate</span>
+        </div>
+      </article>
+
+      <!-- Browse All Grid Stage -->
+      <div class="fc-browse-grid is-hidden" id="fc-grid-stage"></div>
     </section>
 
     <!-- LECTURE NOTES VIEW -->
