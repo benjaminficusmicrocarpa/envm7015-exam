@@ -57,7 +57,7 @@ export const INFERENTIAL_PART2_QUESTIONS = [
       "Expected r = 0; each 1 m height adds 0.92 cm2 leaf area."
     ],
     "answerIndex": 0,
-    "explanation": "Under H0 (no linear association), expected r = 0. The SPSS output gives r = 0.922, Sig. = .000 (reported as P < 0.001, not P = 0.000), and n = 20 pairs. Option B uses expected r = 1; C doubles n to 40; D confuses correlation r with a regression slope."
+    "explanation": "Under H0 (no linear association), expected r = 0. The SPSS output gives r = 0.922, Sig. = .000 (reported as P < 0.001, not P = 0.000), and n = 20 pairs. Option B uses expected r = 1; Option C doubles n to 40; Option D confuses correlation r with a regression slope."
   },
   {
     "id": 87,
@@ -115,7 +115,7 @@ export const INFERENTIAL_PART2_QUESTIONS = [
       "Model explains 78.4%; Adjusted R2 penalizes predictors."
     ],
     "answerIndex": 3,
-    "explanation": "R Square (coefficient of determination = 0.784) is the proportion of variation in Y explained by the linear model (78.4%), and Adjusted R Square (0.773) adjusts downward for the number of predictors in the model. Option A confuses R with R^2; B mistakes R^2 for slope; C misreads R^2 as a proportion of sites."
+    "explanation": "R Square (coefficient of determination = 0.784) is the proportion of variation in Y explained by the linear model (78.4%), and Adjusted R Square (0.773) adjusts downward for the number of predictors in the model. Option A confuses R with R^2; Option B mistakes R^2 for slope; Option C misreads R^2 as a proportion of sites."
   },
   {
     "id": 90,

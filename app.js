@@ -300,6 +300,28 @@ function getDisplayLabelForCanonical(q, canonicalIdx) {
   return LETTERS[displayPos] || '?';
 }
 
+function remapExplanationLetters(text, q) {
+  if (!text || getQuestionType(q) === 'tf') return text;
+  const perm = getDisplayPermutation(q);
+  const mapLetter = (ch) => {
+    const canonicalIdx = LETTERS.indexOf(ch);
+    if (canonicalIdx === -1) return ch;
+    const displayPos = perm.indexOf(canonicalIdx);
+    return displayPos !== -1 ? LETTERS[displayPos] : ch;
+  };
+
+  // Remap "Options A, B, and C" / "Options C and D" (and sort remapped letters)
+  let out = text.replace(/\bOptions\s+([A-D])(?:\s*,\s*([A-D]))?(?:,?\s+and\s+([A-D]))\b/g, (_, a, b, c) => {
+    const mapped = [a, b, c].filter(Boolean).map(mapLetter).sort();
+    if (mapped.length === 2) return `Options ${mapped[0]} and ${mapped[1]}`;
+    return `Options ${mapped.slice(0, -1).join(', ')}, and ${mapped[mapped.length - 1]}`;
+  });
+
+  // Remap singular "Option A" .. "Option D"
+  out = out.replace(/\bOption\s+([A-D])\b/g, (_, ch) => `Option ${mapLetter(ch)}`);
+  return out;
+}
+
 function formatTimer(totalSec) {
   const safe = Math.max(0, totalSec);
   const h = Math.floor(safe / 3600);
@@ -506,7 +528,7 @@ function renderQuestion(visibleQuestions) {
         : `Incorrect · Correct answer: ${keyLabel}`;
     }
     els.explanationRef.textContent = `Source: ${q.lectureRef}`;
-    els.explanationText.textContent = q.explanation;
+    els.explanationText.textContent = remapExplanationLetters(q.explanation, q);
   } else {
     els.explanationBox.classList.add('is-hidden');
   }

@@ -233,7 +233,7 @@ export const CONCEPTS_QUESTIONS = [
       "P = 0.002 means Study 1 has a 99.8% cooling reduction."
     ],
     "answerIndex": 1,
-    "explanation": "A very large sample (n = 5,000) can make a tiny practical effect (0.08 C) highly statistically significant (P = 0.002), while a small sample (n = 18) can leave a large effect (2.40 C) non-significant. P-value does not measure effect magnitude. Option A wrongly declares P = 0.071 significant; C invents a normality limit; D confuses 1 - P with effect size."
+    "explanation": "A very large sample (n = 5,000) can make a tiny practical effect (0.08 C) highly statistically significant (P = 0.002), while a small sample (n = 18) can leave a large effect (2.40 C) non-significant. P-value does not measure effect magnitude. Option A wrongly declares P = 0.071 significant; Option C invents a normality limit; Option D confuses 1 - P with effect size."
   },
   {
     "id": 47,
@@ -294,7 +294,7 @@ export const CONCEPTS_QUESTIONS = [
       "No significant difference was found between reserves (P = 0.08)."
     ],
     "answerIndex": 3,
-    "explanation": "With P = 0.08 (> 0.05) and a 95% CI straddling 0, we fail to reject H0 and report that no statistically significant difference was detected. Option A mislabels P = 0.08 as significant; B equates non-significance with proving H0; C misinterprets P as the probability of a difference."
+    "explanation": "With P = 0.08 (> 0.05) and a 95% CI straddling 0, we fail to reject H0 and report that no statistically significant difference was detected. Option A mislabels P = 0.08 as significant; Option B equates non-significance with proving H0; Option C misinterprets P as the probability of a difference."
   },
   {
     "id": 50,

@@ -73,7 +73,7 @@ export const INFERENTIAL_PART1_QUESTIONS = [
       "Bay A satisfies normality; Bay B violates normality."
     ],
     "answerIndex": 3,
-    "explanation": "In Shapiro-Wilk, H0 states the data are normally distributed. Bay A has Sig. = 0.620 (> 0.05), so normality is satisfied; Bay B has Sig. = 0.010 (<= 0.05), rejecting H0 and showing Bay B is non-normal. Option A reverses the decision rule; B misuses W; C invents an n = 30 cutoff."
+    "explanation": "In Shapiro-Wilk, H0 states the data are normally distributed. Bay A has Sig. = 0.620 (> 0.05), so normality is satisfied; Bay B has Sig. = 0.010 (<= 0.05), rejecting H0 and showing Bay B is non-normal. Option A reverses the decision rule; Option B misuses W; Option C invents an n = 30 cutoff."
   },
   {
     "id": 71,
@@ -121,7 +121,7 @@ export const INFERENTIAL_PART1_QUESTIONS = [
       "DO rose by 2.10 mg/L after aeration (t20 = -3.09, P = 0.006)."
     ],
     "answerIndex": 2,
-    "explanation": "Because the difference is computed as (Before - After) = -1.45 mg/L, After is 1.45 mg/L higher than Before, and P = 0.006 (<= 0.05) confirms a significant increase (t19 = -3.09, P = 0.006). Option A misreads the negative sign; B ignores P < 0.05; D confuses SD (2.10) with Mean and uses df = 20."
+    "explanation": "Because the difference is computed as (Before - After) = -1.45 mg/L, After is 1.45 mg/L higher than Before, and P = 0.006 (<= 0.05) confirms a significant increase (t19 = -3.09, P = 0.006). Option A misreads the negative sign; Option B ignores P < 0.05; Option D confuses SD (2.10) with Mean and uses df = 20."
   },
   {
     "id": 73,
@@ -163,7 +163,7 @@ export const INFERENTIAL_PART1_QUESTIONS = [
       "Bottom row (df = 18.42, P = 0.042), since Levene <= 0.05."
     ],
     "answerIndex": 3,
-    "explanation": "Levene's test checks H0: equal variances. Because Levene Sig. = 0.012 <= 0.05, equal variances are rejected, so you must read the bottom Welch row ('Equal variances not assumed': t = 2.185, df = 18.42, P = 0.042). Option A reverses Levene's rule; B wrongly requires integer df; C gives an invalid reason."
+    "explanation": "Levene's test checks H0: equal variances. Because Levene Sig. = 0.012 <= 0.05, equal variances are rejected, so you must read the bottom Welch row ('Equal variances not assumed': t = 2.185, df = 18.42, P = 0.042). Option A reverses Levene's rule; Option B wrongly requires integer df; Option C gives an invalid reason."
   },
   {
     "id": 75,
@@ -262,7 +262,7 @@ export const INFERENTIAL_PART1_QUESTIONS = [
       "No difference exists because U = 24.0 exceeds the sample size 12."
     ],
     "answerIndex": 1,
-    "explanation": "Mann-Whitney U compares ranked distributions (medians) between two independent groups. Beach A has the higher Mean Rank (16.50 vs 8.50) and Asymp. Sig. = 0.005 <= 0.05, showing significantly higher litter on Beach A. Option A mistakes Mean Rank for raw piece counts; C misreads the sign of Z; D invents a U > n rule."
+    "explanation": "Mann-Whitney U compares ranked distributions (medians) between two independent groups. Beach A has the higher Mean Rank (16.50 vs 8.50) and Asymp. Sig. = 0.005 <= 0.05, showing significantly higher litter on Beach A. Option A mistakes Mean Rank for raw piece counts; Option C misreads the sign of Z; Option D invents a U > n rule."
   },
   {
     "id": 80,
@@ -288,7 +288,7 @@ export const INFERENTIAL_PART1_QUESTIONS = [
       "F = 4.00, k = 4 sites, N = 36"
     ],
     "answerIndex": 0,
-    "explanation": "F = MS_between / MS_within = 40.0 / 10.0 = 4.00. Between df = k - 1 = 3 gives k = 4 sites; Total df = N - 1 = 39 gives N = 40 observations (also Within df = N - k = 40 - 4 = 36). Option B confuses df with k and N; C divides SS instead of MS; D confuses Within df with N."
+    "explanation": "F = MS_between / MS_within = 40.0 / 10.0 = 4.00. Between df = k - 1 = 3 gives k = 4 sites; Total df = N - 1 = 39 gives N = 40 observations (also Within df = N - k = 40 - 4 = 36). Option B confuses df with k and N; Option C divides SS instead of MS; Option D confuses Within df with N."
   },
   {
     "id": 81,
@@ -312,7 +312,7 @@ export const INFERENTIAL_PART1_QUESTIONS = [
       "Expected counts below 5 violate the test assumption."
     ],
     "answerIndex": 3,
-    "explanation": "Chi-squared tests require independent observations, mutually exclusive categories, and expected frequencies >= 5 in every cell. Here the footnote shows 2 cells have expected count < 5 (min 2.40), violating that assumption. Option A miscomputes df = (2-1)(3-1) = 2; B ignores P = 0.033; C misapplies normality to categorical counts."
+    "explanation": "Chi-squared tests require independent observations, mutually exclusive categories, and expected frequencies >= 5 in every cell. Here the footnote shows 2 cells have expected count < 5 (min 2.40), violating that assumption. Option A miscomputes df = (2-1)(3-1) = 2; Option B ignores P = 0.033; Option C misapplies normality to categorical counts."
   },
   {
     "id": 82,
